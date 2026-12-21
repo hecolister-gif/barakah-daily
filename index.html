@@ -13,18 +13,18 @@
    User-agent: *
    Allow: /
    Disallow: /?admin=1
-   Sitemap: https://YOUR-USERNAME.github.io/YOUR-REPO/sitemap.xml
+   Sitemap: https://hecolister-gif.github.io/barakah-daily/sitemap.xml
 
  SITEMAP STRUCTURE (Admin > Publish generates the full sitemap.xml with all 1000+ URLs)
    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-     <url><loc>https://YOUR-USERNAME.github.io/YOUR-REPO/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-     <url><loc>https://YOUR-USERNAME.github.io/YOUR-REPO/?p=dua-for-waking-up-arabic-transliteration-and-meaning</loc><lastmod>2026-12-20</lastmod></url>
+     <url><loc>https://hecolister-gif.github.io/barakah-daily/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+     <url><loc>https://hecolister-gif.github.io/barakah-daily/?p=dua-for-waking-up-arabic-transliteration-and-meaning</loc><lastmod>2026-12-20</lastmod></url>
      ...
    </urlset>
 
  ADMIN: add ?admin=1 to the URL. Default password: 1234 (change it in Admin > Settings)
  NOTE: WhatsApp/Facebook crawlers read only the static tags below (they do not run JavaScript),
-       so replace YOUR-USERNAME / YOUR-REPO and add an og.png (1200x630) to your repo.
+       so replace hecolister-gif / barakah-daily and add an og.png (1200x630) to your repo.
 =====================================================================
 -->
 <title>Daily Dua, Halal Money &amp; Health Tips for Nigerian Muslims | Barakah Daily</title>
@@ -32,13 +32,13 @@
 <meta name="keywords" content="daily dua, Islamic reminders, halal money Nigeria, halal side hustles Lagos, Muslim health tips, dua for protection, dua for success">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b6b3a">
-<link rel="canonical" href="https://YOUR-USERNAME.github.io/YOUR-REPO/" id="canon">
+<link rel="canonical" href="https://hecolister-gif.github.io/barakah-daily/" id="canon">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Barakah Daily">
 <meta property="og:title" content="Your Daily Dua, Reminder &amp; Halal Money Tip | Barakah Daily">
 <meta property="og:description" content="Daily duas, halal ways to earn and simple health habits for Nigerian Muslims. Free to read every day.">
-<meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/">
-<meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/og.png">
+<meta property="og:url" content="https://hecolister-gif.github.io/barakah-daily/">
+<meta property="og:image" content="https://hecolister-gif.github.io/barakah-daily/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b6b3a'/%3E%3Ccircle cx='46' cy='50' r='26' fill='%23c9a227'/%3E%3Ccircle cx='56' cy='46' r='24' fill='%230b6b3a'/%3E%3C/svg%3E">
 <script type="application/ld+json" id="ld"></script>
@@ -509,7 +509,7 @@ function setSEO(o){document.title=o.title;const set=(s,a,v)=>{let el=$(s);if(el)
  set('meta[name=description]','content',o.desc);set('meta[property="og:title"]','content',o.title);set('meta[property="og:description"]','content',o.desc);
  const url=o.url;set('#canon','href',url);set('meta[property="og:url"]','content',url);set('meta[property="og:type"]','content',o.type||'website');if(o.kw)set('meta[name=keywords]','content',o.kw);
  $('#ld').textContent=o.ld?JSON.stringify(o.ld):'';$('#ld2').textContent=o.ld2?JSON.stringify(o.ld2):''}
-const origin=()=>location.origin.replace(/^null$/,'https://YOUR-USERNAME.github.io')+location.pathname.replace(/index\.html$/,'');
+const origin=()=>location.origin.replace(/^null$/,'https://hecolister-gif.github.io')+location.pathname.replace(/index\.html$/,'');
 /* ---------- stats ---------- */
 let counted=false;
 function countVisit(id){const d=iso(new Date()),D=LS.g('daily',{});D[d]=D[d]||{v:0,u:0};D[d].v++;if(!counted&&!sessionStorage.getItem('bd_seen')){D[d].u++;try{sessionStorage.setItem('bd_seen','1')}catch(e){}}counted=true;LS.s('daily',D);
@@ -624,7 +624,7 @@ function exportCfg(){const c={ads:cfg('ads')||[],ga:cfg('ga')||'',code:cfg('code
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
 function sitemap(){const o=origin();return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>'+o+'</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n'+Object.keys(CATS).map(c=>'<url><loc>'+o+'?cat='+c+'</loc><changefreq>daily</changefreq><priority>0.8</priority></url>').join('\n')+'\n'+posts().map(p=>'<url><loc>'+o+'?p='+p.slug+'</loc><lastmod>'+p.date+'</lastmod></url>').join('\n')+'\n</urlset>'}
 function aPub(el){el.innerHTML=`<div class="pnl af"><h3>Publish your changes to the live site</h3><p class="note">Posts, ads, analytics code, custom code and password are saved in <b>this browser</b> only. To make them live for every visitor: copy the line below, open index.html on GitHub, replace the line that starts with <code>const CONFIG =</code>, then commit.</p><textarea id="pc" readonly style="min-height:160px">${esc(exportCfg())}</textarea><button class="btn" id="pcp">Copy</button></div>
- <div class="pnl"><h3>SEO files</h3><p class="note">Upload both files to the root of your GitHub repo (next to index.html), then submit sitemap.xml in Google Search Console. Edit YOUR-USERNAME in robots.txt first.</p><button class="btn gold" id="sm">Download sitemap.xml</button> <button class="btn out" id="rb">Download robots.txt</button></div>`;
+ <div class="pnl"><h3>SEO files</h3><p class="note">Upload both files to the root of your GitHub repo (next to index.html), then submit sitemap.xml in Google Search Console. Edit hecolister-gif in robots.txt first.</p><button class="btn gold" id="sm">Download sitemap.xml</button> <button class="btn out" id="rb">Download robots.txt</button></div>`;
  $('#pcp').onclick=()=>{const t=$('#pc');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}$('#pcp').textContent='Copied ✓'};
  $('#sm').onclick=()=>dl('sitemap.xml',sitemap(),'application/xml');$('#rb').onclick=()=>dl('robots.txt','User-agent: *\nAllow: /\nDisallow: /?admin=1\nSitemap: '+origin()+'sitemap.xml\n')}
 function aSet(el){el.innerHTML=`<div class="pnl af"><h3>Change admin password</h3><input id="np" type="text" placeholder="New password"><button class="btn" id="sp">Save password</button><p class="note">This is a light barrier only: anyone who views the page source can read the password. Never reuse a real password here.</p></div>
