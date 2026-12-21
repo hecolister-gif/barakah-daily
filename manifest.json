@@ -1,0 +1,16 @@
+{
+  "name": "Barakah Daily",
+  "short_name": "Barakah",
+  "description": "Daily dua, Islamic reminders, halal money tips and health habits for Nigerian Muslims.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbfaf3",
+  "theme_color": "#0b6b3a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
