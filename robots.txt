@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /?admin=1
+Sitemap: https://hecolister-gif.github.io/barakah-daily/sitemap.xml
